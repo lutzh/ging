@@ -456,6 +456,10 @@ const (
 
 	RegisterParams // TODO(register args) remove after register abi is working
 
+	// NoTailRec opts a func out of tail-recursion elimination.
+	// It is last so that the values of the other flags, which are
+	// part of the export data, stay the same as upstream.
+	NoTailRec
 )
 
 var BlankNode *Name

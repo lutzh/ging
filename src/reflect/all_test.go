@@ -6901,6 +6901,8 @@ func TestMakeFuncStackCopy(t *testing.T) {
 }
 
 // use about n KB of stack
+//
+//go:notailrec
 func useStack(n int) {
 	if n == 0 {
 		return

@@ -134,6 +134,7 @@ func main() {
 }
 
 //go:noinline
+//go:notailrec
 func syncPreemptPoint() {
 	if never {
 		syncPreemptPoint()

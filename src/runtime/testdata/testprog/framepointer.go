@@ -35,6 +35,7 @@ func framePointerAdjust1(x int) {
 	}
 }
 
+//go:notailrec
 func grow(n int) {
 	if n > 0 {
 		grow(n - 1)

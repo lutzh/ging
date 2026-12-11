@@ -60,6 +60,7 @@ func printStack() {
 	}
 }
 
+//go:notailrec
 func recurseThenCallGo(w chan struct{}, frames int, goroutines int, main bool) {
 	if frames == 0 {
 		// Signal to TracebackAncestors that we are done recursing and starting goroutines.

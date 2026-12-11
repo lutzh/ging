@@ -796,6 +796,7 @@ func growstack1() {
 }
 
 //go:noinline
+//go:notailrec
 func growstack(n int) {
 	var buf [8 << 18]byte
 	use(buf)
@@ -2835,6 +2836,8 @@ var _ = map[runtime.MemProfileRecord]struct{}{}
 var _ = map[runtime.StackRecord]struct{}{}
 
 // allocDeep calls itself n times before calling fn.
+//
+//go:notailrec
 func allocDeep(n int) {
 	if n > 1 {
 		allocDeep(n - 1)
@@ -2845,6 +2848,8 @@ func allocDeep(n int) {
 
 // blockChanDeep produces a block profile event at stack depth n, including the
 // caller.
+//
+//go:notailrec
 func blockChanDeep(t *testing.T, n int) {
 	if n > 1 {
 		blockChanDeep(t, n-1)
@@ -2860,6 +2865,8 @@ func blockChanDeep(t *testing.T, n int) {
 
 // blockMutexDeep produces a block profile event at stack depth n, including the
 // caller.
+//
+//go:notailrec
 func blockMutexDeep(t *testing.T, n int) {
 	if n > 1 {
 		blockMutexDeep(t, n-1)
@@ -2876,6 +2883,8 @@ func blockMutexDeep(t *testing.T, n int) {
 
 // goroutineDeep blocks at stack depth n, including the caller until the test is
 // finished.
+//
+//go:notailrec
 func goroutineDeep(t *testing.T, n int) {
 	if n > 1 {
 		goroutineDeep(t, n-1)

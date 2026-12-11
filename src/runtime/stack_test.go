@@ -404,6 +404,7 @@ func makeTree(d int) *xtreeNode {
 }
 
 // use about n KB of stack and call f
+//go:notailrec
 func useStackAndCall(n int, f func()) {
 	if n == 0 {
 		f()
@@ -502,6 +503,7 @@ func BenchmarkStackCopyPtr(b *testing.B) {
 	}
 }
 
+//go:notailrec
 func countp(n *int) {
 	if *n == 0 {
 		return

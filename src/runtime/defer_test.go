@@ -325,6 +325,7 @@ func recurseFnPanicRec(level int, maxlevel int) {
 
 var saveInt uint32
 
+//go:notailrec
 func recurseFn(level int, maxlevel int) {
 	a := [40]uint32{0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff, 0xffffffff}
 	if level+1 < maxlevel {
@@ -404,6 +405,7 @@ func ff1(ap *foo, a, b, c, d, e, f, g, h, i int) {
 	panic("ff1 panic")
 }
 
+//go:notailrec
 func rec1(max int) {
 	if max > 0 {
 		rec1(max - 1)

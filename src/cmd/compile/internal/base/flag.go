@@ -191,6 +191,7 @@ func ParseFlags() {
 	Debug.ZeroCopy = 1
 	Debug.RangeFuncCheck = 1
 	Debug.MergeLocals = 1
+	Debug.TailRec = 1 // tail-recursion elimination is on by default; -d=tailrec=0 disables it
 
 	Debug.Checkptr = -1 // so we can tell whether it is set explicitly
 

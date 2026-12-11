@@ -303,6 +303,7 @@ func testComparable[T comparable](t *testing.T, v T, v2 ...T) {
 var use byte
 
 //go:noinline
+//go:notailrec
 func stackGrow(dep int) {
 	if dep == 0 {
 		return

@@ -74,6 +74,7 @@ type DebugFlags struct {
 	StaticCopy            int    `help:"print information about missed static copies" concurrent:"ok"`
 	SyncFrames            int    `help:"how many writer stack frames to include at sync points in unified export data" concurrent:"ok"`
 	TailCall              int    `help:"print information about tail calls"`
+	TailRec               int    `help:"self tail-recursion elimination: 0 disables it, 1 (default) enables it, 2 also reports eliminated calls" concurrent:"ok"`
 	TypeAssert            int    `help:"print information about type assertion inlining"`
 	WB                    int    `help:"print information about write barriers"`
 	ABIWrap               int    `help:"print information about ABI wrapper generation"`

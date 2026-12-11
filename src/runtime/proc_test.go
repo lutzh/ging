@@ -542,6 +542,7 @@ func BenchmarkPingPongHog(b *testing.B) {
 
 var padData [128]uint64
 
+//go:notailrec
 func stackGrowthRecursive(i int) {
 	var pad [128]uint64
 	pad = padData

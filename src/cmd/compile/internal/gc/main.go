@@ -27,6 +27,7 @@ import (
 	"cmd/compile/internal/ssa"
 	"cmd/compile/internal/ssagen"
 	"cmd/compile/internal/staticinit"
+	"cmd/compile/internal/tailrec"
 	"cmd/compile/internal/typecheck"
 	"cmd/compile/internal/types"
 	"cmd/internal/dwarf"
@@ -253,6 +254,13 @@ func Main(archInit func(*ssagen.ArchInfo)) {
 
 	// Apply bloop markings.
 	bloop.Walk(typecheck.Target)
+
+	// Turn self tail calls into loops. Must happen before inlining,
+	// which would otherwise inline one level of the recursion into
+	// the function and hide the tail call (bodies inlined elsewhere
+	// are re-read from export data and keep their original form), and
+	// before escape analysis, which must see the resulting loop.
+	tailrec.Funcs(typecheck.Target.Funcs)
 
 	// Interleaved devirtualization and inlining.
 	base.Timer.Start("fe", "devirtualize-and-inline")

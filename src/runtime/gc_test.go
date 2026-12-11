@@ -760,6 +760,7 @@ func BenchmarkMSpanCountAlloc(b *testing.B) {
 	}
 }
 
+//go:notailrec
 func countpwg(n *int, ready *sync.WaitGroup, teardown chan bool) {
 	if *n == 0 {
 		ready.Done()
